@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Avtomobil Servis Markazi Tizimi</title>
+</head>
+<body>
+
+<style>
+.title {font-size: 50px;
+    text-align: center;
+    background: linear-gradient(to right, purple, blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    transition: 0.3s;}
+.title:hover {transform: scale(1.1);}
+</style>
+
+<h1 class="title">Avtomobil Servis Markazi Tizimi</h1>
+
+
+{% if service_categories %}
+<h2 class="title" >Categories</h2>
+{% for service_category in service_categories %}
+<hr >
+<ul>
+    <li>
+        <a href="{% url 'service_by_category' service_category.id %}">
+        Category Name: {{service_category.name}}</a>
+    </li>
+    <li>Description: {{service_category.description}}</li>
+</ul>
+<hr>
+{% endfor %}
+{% endif %}
+
+
+{% if mechanics %}
+<h2 class="title" >Mechanic</h2>
+{% for mechanic in mechanics %}
+<h1><a href="{% url 'mechanic_detail' mechanic.id %}">{{ mechanic.full_name }}</a></h1>
+
+    {% if mechanic.image %}
+    <a href="{% url 'mechanic_detail' mechanic.id %}">
+        <img src="{{ mechanic.image.url }}" width="150">
+    </a>
+
+    {% else %}
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsZ0ISv3I7KNS1fTFUrskcynO3hYl2LNGG9iEtbNF6Pw&s" >
+    {% endif%}
+    
+{% endfor %}
+{% endif %}
+
+
+{% if services %}
+<h2 class="title" >services</h2>
+{% for service in services %}
+<hr >
+<ul>
+    <li><a href="{% url 'service_detail' service.id %}">
+        Service Name: {{service.name}}</a></li>
+    <li>Description: {{service.description}}</li>
+    <li>Description: {{service.price}}</li>
+    <li>Description: {{service.duration}}</li>
+    <li>Description: {{service.is_available}}</li>
+</ul>
+<hr>
+{% endfor %}
+{% endif %}
+
+
+</body>
+</html>

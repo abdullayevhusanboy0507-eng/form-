@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+    <title>Mechanic Detail</title>
+
+    <style>
+        .title {
+            font-size: 50px;
+            text-align: center;
+            background: linear-gradient(to right, purple, blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .title:hover {
+            transform: scale(1.1);
+        }
+
+        .card {
+            width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .card img {
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            display: block;
+            width: 150px;
+            margin: 20px auto;
+            text-align: center;
+            padding: 10px;
+            background: purple;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Home ga qaytish -->
+<a href="{% url 'home' %}">
+    <h1 class="title">Avtomobil Servis Markazi Tizimi</h1>
+</a>
+
+<div class="card">
+
+    <h2>{{ mechanic.full_name }}</h2>
+
+    {% if mechanic.image %}
+        <img src="{{ mechanic.image.url }}" width="250">
+    {% endif %}
+
+    <p><strong>Experience:</strong> {{ mechanic.experience_year }} yil</p>
+    <p><strong>Phone:</strong> {{ mechanic.phone }}</p>
+    <p><strong>Active:</strong> {{ mechanic.is_active }}</p>
+
+</div>
+
+<a class="back-btn" href="{% url 'home' %}">⬅ Ortga qaytish</a>
+
+</body>
+</html>
